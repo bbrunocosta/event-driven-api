@@ -38,7 +38,14 @@ public static class AppEndPoints
    => throw new NotImplementedException();
 
   public static Task<IResult> GetBalance(IAppDbcontext dbcontext, string accountId)
-  => throw new NotImplementedException();
+  {
+    if(dbcontext.Accounts.TryGetValue(accountId, out var balance))
+    {
+      return Task.FromResult(Results.Ok(balance));
+    }
+
+    return Task.FromResult(Results.NotFound<decimal>(0));
+  }
 
   public static Task<IResult> PostEvent(IEnumerable<IEventHandler> eventHandlers, IEventDto httpRequestBody)
    => throw new NotImplementedException();
