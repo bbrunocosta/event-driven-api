@@ -1,4 +1,4 @@
-﻿namespace Tests;
+﻿namespace EBANX.Tests;
 
 public class UnitTest
 {
