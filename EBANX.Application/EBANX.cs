@@ -35,7 +35,10 @@ public class AppDBContext: IAppDbcontext
 public static class AppEndPoints
 {
   public static Task<IResult> ResetState(IAppDbcontext dbcontext)
-   => throw new NotImplementedException();
+  {
+    dbcontext.Accounts.Clear();
+    return Task.FromResult(Results.Ok());
+  }
 
   public static Task<IResult> GetBalance(IAppDbcontext dbcontext, string accountId)
   {
