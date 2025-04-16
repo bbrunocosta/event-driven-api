@@ -16,7 +16,7 @@ public interface IEventResult
 
 public interface IAppDbcontext 
 {
-  IDictionary<string, decimal> accounts { get; }
+  IDictionary<string, decimal> Accounts { get; }
 }
 
 public interface IEventHandler
@@ -24,6 +24,13 @@ public interface IEventHandler
   string Name { get; protected set; }
   Task<IEventResult> ProcessEventAsync(IEvent eventData);
 }
+
+
+public class AppDBContext: IAppDbcontext
+{
+  public IDictionary<string, decimal> Accounts { get; } = new Dictionary<string, decimal>();
+}
+
 
 public static class AppEndPoints
 {
