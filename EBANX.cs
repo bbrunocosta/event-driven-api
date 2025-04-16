@@ -24,3 +24,15 @@ public interface IEventHandler
   string Name { get; protected set; }
   Task<IEventResult> ProcessEventAsync(IEvent eventData);
 }
+
+public static class AppEndPoints
+{
+  public static Task<IResult> ResetState(IAppDbcontext dbcontext)
+   => throw new NotImplementedException();
+
+  public static Task<IResult> GetBalance(IAppDbcontext dbcontext, string accountId)
+  => throw new NotImplementedException();
+
+  public static Task<IResult> PostEvent(IEnumerable<IEventHandler> eventHandlers, IEventDto httpRequestBody)
+   => throw new NotImplementedException();
+}
