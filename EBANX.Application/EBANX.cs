@@ -78,7 +78,24 @@ public class AppDBContext: IAppDbcontext
 
   public Task<decimal> PostEvent(string id, IEvent eventData)
   {
-    throw new NotImplementedException();
+    _rwLock.EnterReadLock(); 
+    try {
+      var transactions = TransactionEvents.GetOrAdd(id, _ => new ConcurrentQueue<IEvent>());
+      transactions.Enqueue(eventData);
+
+      var balance =  transactions.Sum(e => e switch
+      {
+        DepositEvent d => d.Amount,
+        WithdrawEvent w => -w.Amount,
+        TransferEvent t => t.Origin == id ? -t.Amount : t.Destination == id ? t.Amount : 0,
+        _ => throw new NotImplementedException(),
+      });
+      return Task.FromResult(balance);
+    }
+    finally
+    {
+      _rwLock.ExitReadLock();
+    }
   }
 }
 
@@ -95,5 +112,16 @@ public static class AppEndPoints
     var balance = await dbcontext.GetBalance(accountId);
     if(balance == null) return Results.NotFound<decimal>(0);
     return Results.Ok(balance.GetValueOrDefault());
+  }
+  public static async Task<IResult> PostEvent(HttpContext context, IEnumerable<IEventHandler> eventHandlers, IEventDtoTypeMappingProvider eventDtoProvider)
+  {
+    var (isValid, eventDto, errorResult) = await context.ReadEventDtoAsync(eventDtoProvider);
+    if (!isValid || eventDto == null) return errorResult!;
+
+    var eventData = eventDto.ToEvent();
+    var eventHandler = eventHandlers.FirstOrDefault(x => x.Name == eventData.Type) 
+    ?? throw new InvalidOperationException(eventData.Type);
+    var result =  await eventHandler.ProcessEventAsync(eventData);
+    return result.ToHttpResult();
   }
 }
