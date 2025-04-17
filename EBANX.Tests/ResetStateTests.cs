@@ -1,16 +1,19 @@
+using System.Collections.Concurrent;
 using Microsoft.AspNetCore.Http.HttpResults;
-using Moq;
 public class ResetStateTests
 {
   [Fact]
   public async Task ResetState_ReturnsOk()
   {
-    var mockDb = new Mock<IAppDbcontext>();
-    var fakeAccounts = new Dictionary<string, decimal>(){{  "12355", 540}};
-    mockDb.SetupGet(x => x.Accounts).Returns(fakeAccounts);
+    var destination = "12355";
+    var amount = 540;
+    var fakeDeposit = new DepositEvent(){Destination = destination, Amount = amount};
+    var fakeData = new ConcurrentDictionary<string, ConcurrentQueue<IEvent>>();
+    var fakeTransactions = fakeData.GetOrAdd(destination, _ => new ConcurrentQueue<IEvent>());
+    fakeTransactions.Enqueue(fakeDeposit);
 
-    var result = await AppEndPoints.ResetState(mockDb.Object);
+    var result = await AppEndPoints.ResetState(new AppDBContext(fakeData));
     Assert.IsType<Ok>(result);
-    Assert.Empty(fakeAccounts);
+    Assert.Empty(fakeData);
   }
 }
