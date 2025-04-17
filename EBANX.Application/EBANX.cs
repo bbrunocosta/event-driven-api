@@ -23,6 +23,7 @@ public interface IEventHandler
 }
 public interface IAppDbcontext
 {
+  Task<bool> ContainsKey(string key);
   Task Clear();
   Task<decimal> PostEvent(string id, IEvent eventData);
   Task<decimal?> GetBalance(string id);
@@ -37,6 +38,7 @@ public class AppDBContext: IAppDbcontext
   {
     TransactionEvents = data ?? [];
   }
+  public Task<bool> ContainsKey(string key) => Task.FromResult(TransactionEvents.ContainsKey(key)); 
   public Task Clear()
   {
     _rwLock.EnterWriteLock();
