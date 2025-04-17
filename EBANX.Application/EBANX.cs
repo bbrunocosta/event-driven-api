@@ -122,7 +122,7 @@ public static class AppEndPoints
 
     var eventData = eventDto.ToEvent();
     var eventHandler = eventHandlers.FirstOrDefault(x => x.Name == eventData.Type) 
-    ?? throw new InvalidOperationException(eventData.Type);
+    ?? throw new InvalidOperationException("Missing handler for event of type: " + eventData.Type);
     var result =  await eventHandler.ProcessEventAsync(eventData);
     return result.ToHttpResult();
   }
