@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using Microsoft.AspNetCore.Mvc;
 
 public interface IEvent
 { 
@@ -109,9 +110,9 @@ public static class AppEndPoints
     return Results.Ok();
   }
 
-  public static async Task<IResult> GetBalance(IAppDbcontext dbcontext, string accountId)
+  public static async Task<IResult> GetBalance(IAppDbcontext dbcontext, string account_id)
   {
-    var balance = await dbcontext.GetBalance(accountId);
+    var balance = await dbcontext.GetBalance(account_id);
     if(balance == null) return Results.NotFound<decimal>(0);
     return Results.Ok(balance.GetValueOrDefault());
   }
