@@ -13,7 +13,7 @@ public class ResetStateTests
 		fakeTransactions.Enqueue(fakeDeposit);
 
 		var result = await AppEndPoints.ResetState(new AppDBContext(fakeData));
-		Assert.IsType<Ok>(result);
+		Assert.IsType<ContentHttpResult>(result);
 		Assert.Empty(fakeData);
 	}
 }

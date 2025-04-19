@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.VisualBasic;
 using Moq;
 
 public class DepositEventsTests
@@ -15,10 +14,10 @@ public class DepositEventsTests
 		var result = await AppEndPoints.PostEvent(inputValidatorMock.Object, eventHandlers, dto);
 
 		Assert.NotNull(result);
-		Assert.IsType<Ok<DepositEventResult>>(result);
-		var ok = (Ok<DepositEventResult>)result;
-		Assert.Equal(dto.Amount, ok.Value?.Destination.Balance);
-		Assert.Equal(dto.Destination, ok.Value!.Destination.Id);
+		Assert.IsType<Created<DepositEventResult>>(result);
+		var created = (Created<DepositEventResult>)result;
+		Assert.Equal(dto.Amount, created.Value?.Destination.Balance);
+		Assert.Equal(dto.Destination, created.Value!.Destination.Id);
 	}
 
 	[Fact]
@@ -35,9 +34,9 @@ public class DepositEventsTests
 		var result = await AppEndPoints.PostEvent(inputValidatorMock.Object, eventHandlers, depositDto2);
 
 		Assert.NotNull(result);
-		Assert.IsType<Ok<DepositEventResult>>(result);
-		var ok = (Ok<DepositEventResult>)result;
-		Assert.Equal(depositDto1.Amount + depositDto2.Amount, ok.Value?.Destination.Balance);
-		Assert.Equal(destination, ok.Value!.Destination.Id);
+		Assert.IsType<Created<DepositEventResult>>(result);
+		var dto = (Created<DepositEventResult>)result;
+		Assert.Equal(depositDto1.Amount + depositDto2.Amount, dto.Value?.Destination.Balance);
+		Assert.Equal(destination, dto.Value!.Destination.Id);
 	}
 }

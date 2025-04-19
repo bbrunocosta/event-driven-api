@@ -18,9 +18,12 @@ public class TransferEventsTests
 		var result = await AppEndPoints.PostEvent(inputValidatorMock.Object, eventHandlers, transferDto);
 
 		Assert.NotNull(result);
-		Assert.IsType<NotFound<decimal>>(result);
-		var notFound = (NotFound<decimal>)result;
-		Assert.Equal(0, notFound.Value);
+		Assert.IsType<Created<TransferEventResult>>(result);
+		var dto = (Created<TransferEventResult>)result;
+		Assert.Equal(originDto.Amount - transferDto.Amount, dto.Value?.Origin.Balance);
+		Assert.Equal(transferDto.Amount, dto.Value?.Destination.Balance);
+		Assert.Equal(originDto.Destination, dto.Value!.Origin.Id);
+		Assert.Equal(transferDto.Destination, dto.Value!.Destination.Id);
 	}
 
 	[Fact]
@@ -60,11 +63,11 @@ public class TransferEventsTests
 		var result = await AppEndPoints.PostEvent(inputValidatorMock.Object, eventHandlers, transferDto);
 
 		Assert.NotNull(result);
-		Assert.IsType<Ok<TransferEventResult>>(result);
-		var ok = (Ok<TransferEventResult>)result;
-		Assert.Equal(originDto.Amount - transferDto.Amount, ok.Value?.Origin.Balance);
-		Assert.Equal(destinationDto.Amount + transferDto.Amount, ok.Value?.Destination.Balance);
-		Assert.Equal(originDto.Destination, ok.Value!.Origin.Id);
-		Assert.Equal(destinationDto.Destination, ok.Value!.Destination.Id);
+		Assert.IsType<Created<TransferEventResult>>(result);
+		var dto = (Created<TransferEventResult>)result;
+		Assert.Equal(originDto.Amount - transferDto.Amount, dto.Value?.Origin.Balance);
+		Assert.Equal(destinationDto.Amount + transferDto.Amount, dto.Value?.Destination.Balance);
+		Assert.Equal(originDto.Destination, dto.Value!.Origin.Id);
+		Assert.Equal(destinationDto.Destination, dto.Value!.Destination.Id);
 	}
 }

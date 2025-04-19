@@ -35,9 +35,9 @@ public class WithdrawEventsTests
 		var result = await AppEndPoints.PostEvent(inputValidatorMock.Object, eventHandlers, withdrawDto);
 
 		Assert.NotNull(result);
-		Assert.IsType<Ok<WithdrawEventResult>>(result);
-		var ok = (Ok<WithdrawEventResult>)result;
-		Assert.Equal(depositDto.Amount - withdrawDto.Amount, ok.Value?.Origin.Balance);
-		Assert.Equal(origin, ok.Value!.Origin.Id);
+		Assert.IsType<Created<WithdrawEventResult>>(result);
+		var dto = (Created<WithdrawEventResult>)result;
+		Assert.Equal(depositDto.Amount - withdrawDto.Amount, dto.Value?.Origin.Balance);
+		Assert.Equal(origin, dto.Value!.Origin.Id);
 	}
 }
