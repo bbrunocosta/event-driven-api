@@ -1,6 +1,6 @@
 public class WithdrawEventHandler : IEventHandler
 {
-	public string Name { get; } = "withdraw";
+	public string Name { get; } = EventNames.Withdraw;
 	private readonly IAppDbcontext Dbcontext;
 	public WithdrawEventHandler(IAppDbcontext dbcontext)
 	{

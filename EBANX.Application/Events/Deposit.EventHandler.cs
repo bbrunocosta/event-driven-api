@@ -1,6 +1,6 @@
 public class DepositEventHandler : IEventHandler
 {
-	public string Name { get; } = "deposit";
+	public string Name { get; } = EventNames.Deposit;
 	private readonly IAppDbcontext Dbcontext;
 	public DepositEventHandler(IAppDbcontext dbcontext)
 	{

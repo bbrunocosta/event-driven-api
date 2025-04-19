@@ -1,7 +1,7 @@
 
 public class TransferEventHandler : IEventHandler
 {
-	public string Name { get; } = "transfer";
+	public string Name { get; } = EventNames.Transfer;
 	private readonly IAppDbcontext Dbcontext;
 	public TransferEventHandler(IAppDbcontext dbcontext)
 	{

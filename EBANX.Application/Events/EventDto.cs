@@ -1,12 +1,12 @@
 using System.ComponentModel.DataAnnotations;
 
-[JsonDerivedTypeAttribute(typeof(DepositDto), "deposit")]
-[JsonDerivedTypeAttribute(typeof(TransferDto), "transfer")]
-[JsonDerivedTypeAttribute(typeof(WithdrawDto), "withdraw")]
+[JsonDerivedTypeAttribute(typeof(DepositDto), EventNames.Deposit)]
+[JsonDerivedTypeAttribute(typeof(TransferDto), EventNames.Transfer)]
+[JsonDerivedTypeAttribute(typeof(WithdrawDto), EventNames.Withdraw)]
 public class EventDto
 {
 	[Required]
-	[OneOf("deposit", "transfer", "withdraw")]
+	[OneOf(EventNames.Deposit, EventNames.Transfer, EventNames.Withdraw)]
 	public string? Type { get; set; }
 	public virtual IEvent ToEvent()
 	{

@@ -9,7 +9,7 @@ public class WithdrawEventsTests
 		var origin = "12345";
 		var dbContext = new AppDBContext();
 		var eventHandlers = new List<IEventHandler> { new WithdrawEventHandler(dbContext) };
-		var withdrawDto = new WithdrawDto { Type = "withdraw", Amount = 200, Origin = origin };
+		var withdrawDto = new WithdrawDto { Type = EventNames.Withdraw, Amount = 200, Origin = origin };
 		var inputValidatorMock = new Mock<IInputValidator>();
 		inputValidatorMock.Setup(x => x.Validate(new() { })).Returns(new Dictionary<string, string[]>());
 		var result = await AppEndPoints.PostEvent(inputValidatorMock.Object, eventHandlers, withdrawDto);
@@ -27,8 +27,8 @@ public class WithdrawEventsTests
 		var origin = "12345";
 		var dbContext = new AppDBContext();
 		var eventHandlers = new List<IEventHandler> { new WithdrawEventHandler(dbContext), new DepositEventHandler(dbContext) };
-		var depositDto = new DepositDto { Type = "deposit", Amount = 400, Destination = origin };
-		var withdrawDto = new WithdrawDto { Type = "withdraw", Amount = 200, Origin = origin };
+		var depositDto = new DepositDto { Type = EventNames.Deposit, Amount = 400, Destination = origin };
+		var withdrawDto = new WithdrawDto { Type = EventNames.Withdraw, Amount = 200, Origin = origin };
 		var inputValidatorMock = new Mock<IInputValidator>();
 		inputValidatorMock.Setup(x => x.Validate(new() { })).Returns(new Dictionary<string, string[]>());
 		await AppEndPoints.PostEvent(inputValidatorMock.Object, eventHandlers, depositDto);
