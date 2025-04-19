@@ -27,6 +27,9 @@ public class TransferEventHandler : IEventHandler
 		if (!await Dbcontext.ContainsKey(e.Origin) || !await Dbcontext.ContainsKey(e.Destination))
 			return new NotFoundEventResult();
 
+		if (await Dbcontext.GetBalance(e.Origin) < e.Amount)
+			return new InsufficientBalanceResult();
+
 		var originBalance = await Dbcontext.PostEvent(e.Origin, e);
 		var destinationBalance = await Dbcontext.PostEvent(e.Destination, e);
 

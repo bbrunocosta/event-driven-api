@@ -23,6 +23,9 @@ public class WithdrawEventHandler : IEventHandler
 		if (!await Dbcontext.ContainsKey(e.Origin))
 			return new NotFoundEventResult();
 
+		if (await Dbcontext.GetBalance(e.Origin) < e.Amount)
+			return new InsufficientBalanceResult();
+
 		var newBalance = await Dbcontext.PostEvent(e.Origin, e);
 		return new WithdrawEventResult(e.Origin, newBalance);
 	}
