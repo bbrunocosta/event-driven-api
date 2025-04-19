@@ -1,10 +1,10 @@
 [AttributeUsage(AttributeTargets.Class, Inherited = false, AllowMultiple = false)]
 public sealed class EventTypeAttribute : Attribute
 {
-  public string Name { get; }
+	public string Name { get; }
 
-  public EventTypeAttribute(string name)
-  {
-    Name = name;
-  }
+	public EventTypeAttribute(string name)
+	{
+		Name = name;
+	}
 }

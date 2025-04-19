@@ -1,32 +1,29 @@
-
-using System.Reflection.Metadata.Ecma335;
-
-public class WithdrawEventHandler: IEventHandler
+public class WithdrawEventHandler : IEventHandler
 {
-  public string Name { get; } = "withdraw";
-  private readonly IAppDbcontext Dbcontext;
-  public WithdrawEventHandler(IAppDbcontext dbcontext)
-  {
-    Dbcontext = dbcontext;
-  }
-  public async Task<IEventResult> ProcessEventAsync(IEvent eventData)
-  {
-    if(eventData is not WithdrawEvent e)
-      throw new ArgumentException("Invalid event");
+	public string Name { get; } = "withdraw";
+	private readonly IAppDbcontext Dbcontext;
+	public WithdrawEventHandler(IAppDbcontext dbcontext)
+	{
+		Dbcontext = dbcontext;
+	}
+	public async Task<IEventResult> ProcessEventAsync(IEvent eventData)
+	{
+		if (eventData is not WithdrawEvent e)
+			throw new ArgumentException("Invalid event");
 
-    if(e.Type != Name)
-      throw new ArgumentException("Invalid event");
+		if (e.Type != Name)
+			throw new ArgumentException("Invalid event");
 
-    if(string.IsNullOrWhiteSpace(e.Origin))
-      throw new ArgumentException("Invalid event");
+		if (string.IsNullOrWhiteSpace(e.Origin))
+			throw new ArgumentException("Invalid event");
 
-    if(e.Amount <= 0)
-      throw new ArgumentException("Amount should be greater than 0");
+		if (e.Amount <= 0)
+			throw new ArgumentException("Amount should be greater than 0");
 
-    if(!await Dbcontext.ContainsKey(e.Origin))
-      return new NotFoundEventResult();
+		if (!await Dbcontext.ContainsKey(e.Origin))
+			return new NotFoundEventResult();
 
-    var newBalance = await Dbcontext.PostEvent(e.Origin, e);
-    return new WithdrawEventResult(e.Origin, newBalance);
-  }
+		var newBalance = await Dbcontext.PostEvent(e.Origin, e);
+		return new WithdrawEventResult(e.Origin, newBalance);
+	}
 }

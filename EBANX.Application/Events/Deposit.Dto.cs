@@ -1,5 +1,5 @@
 using System.ComponentModel.DataAnnotations;
-public sealed class DepositDto: EventDto
+public sealed class DepositDto : EventDto
 {
 	[Required] public string? Destination { get; set; }
 	[Required] public decimal? Amount { get; set; }

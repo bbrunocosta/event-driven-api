@@ -1,17 +1,17 @@
 using System.ComponentModel.DataAnnotations;
-public sealed class TransferDto: EventDto
+public sealed class TransferDto : EventDto
 {
-  [Required] public string? Origin { get; set; }
-  [Required] public string? Destination { get; set; }
-  [Required] public decimal? Amount { get; set; }
+	[Required] public string? Origin { get; set; }
+	[Required] public string? Destination { get; set; }
+	[Required] public decimal? Amount { get; set; }
 
-  public override IEvent ToEvent()
-  {
-    return new TransferEvent
-    {
-      Origin = Origin!,
-      Destination = Destination!,
-      Amount = Amount.GetValueOrDefault()
-    };
-  }
+	public override IEvent ToEvent()
+	{
+		return new TransferEvent
+		{
+			Origin = Origin!,
+			Destination = Destination!,
+			Amount = Amount.GetValueOrDefault()
+		};
+	}
 }

@@ -8,7 +8,7 @@ public static class JsonPolymorphismExtensions
 		{
 			options.SerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
 		});
-		
+
 		services.Configure<Microsoft.AspNetCore.Http.Json.JsonOptions>(options =>
 		{
 			options.SerializerOptions.Converters.Add(new JsonPolymorphicConverter<TBase>());
