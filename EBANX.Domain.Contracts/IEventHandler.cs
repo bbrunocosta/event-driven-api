@@ -1,3 +1,4 @@
+namespace EBANX.Domain.Contracts;
 public interface IEventHandler
 {
 	string Name { get; }

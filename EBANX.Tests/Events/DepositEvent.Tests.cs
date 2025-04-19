@@ -1,6 +1,13 @@
+using EBANX.Application.Contracts;
+using EBANX.Application.Enpoints;
+using EBANX.Application.Validation;
+using EBANX.Data;
+using EBANX.Domain;
+using EBANX.Domain.Contracts;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Moq;
 
+namespace EBANX.Tests;
 public class DepositEventsTests
 {
 	[Fact]
@@ -8,7 +15,7 @@ public class DepositEventsTests
 	{
 		var dbContext = new AppDBContext();
 		var eventHandlers = new List<IEventHandler> { new DepositEventHandler(dbContext) };
-		var dto = new DepositDto { Type = EventNames.Deposit, Amount = 100, Destination = "12345" };
+		var dto = new DepositDto { Type = EBANXEventNames.Deposit, Amount = 100, Destination = "12345" };
 		var inputValidatorMock = new Mock<IInputValidator>();
 		inputValidatorMock.Setup(x => x.Validate(new() { })).Returns(new Dictionary<string, string[]>());
 		var result = await AppEndPoints.PostEvent(inputValidatorMock.Object, eventHandlers, dto);
@@ -26,8 +33,8 @@ public class DepositEventsTests
 		var destination = "12345";
 		var dbContext = new AppDBContext();
 		var eventHandlers = new List<IEventHandler> { new DepositEventHandler(dbContext) };
-		var depositDto1 = new DepositDto { Type = EventNames.Deposit, Amount = 100, Destination = destination };
-		var depositDto2 = new DepositDto { Type = EventNames.Deposit, Amount = 200, Destination = destination };
+		var depositDto1 = new DepositDto { Type = EBANXEventNames.Deposit, Amount = 100, Destination = destination };
+		var depositDto2 = new DepositDto { Type = EBANXEventNames.Deposit, Amount = 200, Destination = destination };
 		var inputValidatorMock = new Mock<IInputValidator>();
 		inputValidatorMock.Setup(x => x.Validate(new() { })).Returns(new Dictionary<string, string[]>());
 		await AppEndPoints.PostEvent(inputValidatorMock.Object, eventHandlers, depositDto1);

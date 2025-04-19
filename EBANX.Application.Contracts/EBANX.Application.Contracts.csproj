@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Web">
 
 	<ItemGroup>
-		<ProjectReference Include="..\EBANX.Domain.Contracts\EBANX.Domain.Contracts.csproj" />
+	  <ProjectReference Include="..\EBANX.Domain.Contracts\EBANX.Domain.Contracts.csproj" />
 	</ItemGroup>
 
 	<PropertyGroup>

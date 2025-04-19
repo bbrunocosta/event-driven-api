@@ -1,4 +1,6 @@
+using EBANX.Domain.Contracts;
 
+namespace EBANX.Domain;
 public sealed class DepositEventResult : IEventResult
 {
 	public BalanceResult Destination { get; private set; }

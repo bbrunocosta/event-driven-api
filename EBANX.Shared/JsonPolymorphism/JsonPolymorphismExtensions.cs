@@ -1,5 +1,6 @@
 using System.Text.Json;
 
+namespace EBANX.Shared.JsonPolymorphism;
 public static class JsonPolymorphismExtensions
 {
 	public static void AddJsonPolymorphism<TBase>(this IServiceCollection services) where TBase : class

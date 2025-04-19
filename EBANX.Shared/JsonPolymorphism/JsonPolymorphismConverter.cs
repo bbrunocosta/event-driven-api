@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
+namespace EBANX.Shared.JsonPolymorphism;
 public class JsonPolymorphicConverter<TBase> : JsonConverter<TBase> where TBase : class
 {
 	private static readonly Dictionary<string, Type> _discriminatorMap = BuildDiscriminatorMap();

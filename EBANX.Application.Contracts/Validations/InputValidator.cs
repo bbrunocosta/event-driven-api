@@ -2,6 +2,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Text.Json;
 using Microsoft.Extensions.Options;
 
+namespace EBANX.Application.Validation;
 public class InputValidator : IInputValidator
 {
 	private readonly JsonSerializerOptions _jsonOptions;

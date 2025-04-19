@@ -1,6 +1,9 @@
+using EBANX.Domain.Contracts;
+
+namespace EBANX.Domain;
 public class DepositEventHandler : IEventHandler
 {
-	public string Name { get; } = EventNames.Deposit;
+	public string Name { get; } = EBANXEventNames.Deposit;
 	private readonly IAppDbcontext Dbcontext;
 	public DepositEventHandler(IAppDbcontext dbcontext)
 	{

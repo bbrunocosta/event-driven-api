@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.Extensions.Options;
 
+namespace EBANX.Application.Validation;
 public class OneOfAttribute : ValidationAttribute
 {
 	private readonly string[] _allowedValues;

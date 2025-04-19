@@ -1,9 +1,10 @@
+using EBANX.Domain.Contracts;
+using EBANX.Shared.Logging;
 
-using Microsoft.VisualBasic;
-
+namespace EBANX.Domain;
 public class TransferEventHandler : IEventHandler
 {
-	public string Name { get; } = EventNames.Transfer;
+	public string Name { get; } = EBANXEventNames.Transfer;
 	private readonly IAppDbcontext Dbcontext;
 	public TransferEventHandler(IAppDbcontext dbcontext)
 	{

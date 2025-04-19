@@ -1,4 +1,5 @@
-
+using EBANX.Domain.Contracts;
+namespace EBANX.Domain;
 public class WithdrawEventResult : IEventResult
 {
 	public BalanceResult Origin { get; }

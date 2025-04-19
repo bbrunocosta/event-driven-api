@@ -1,4 +1,7 @@
 using System.ComponentModel.DataAnnotations;
+using EBANX.Domain.Contracts;
+
+namespace EBANX.Application.Contracts;
 public sealed class DepositDto : EventDto
 {
 	[Required] public string? Destination { get; set; }

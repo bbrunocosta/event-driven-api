@@ -1,8 +1,10 @@
-using Microsoft.VisualBasic;
+using EBANX.Domain.Contracts;
+using EBANX.Shared.Logging;
 
+namespace EBANX.Domain;
 public class WithdrawEventHandler : IEventHandler
 {
-	public string Name { get; } = EventNames.Withdraw;
+	public string Name { get; } = EBANXEventNames.Withdraw;
 	private readonly IAppDbcontext Dbcontext;
 	public WithdrawEventHandler(IAppDbcontext dbcontext)
 	{

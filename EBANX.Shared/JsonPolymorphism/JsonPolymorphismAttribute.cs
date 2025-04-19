@@ -1,3 +1,4 @@
+namespace EBANX.Shared.JsonPolymorphism;
 [AttributeUsage(AttributeTargets.Class, AllowMultiple = true)]
 public class JsonDerivedTypeAttribute : Attribute
 {

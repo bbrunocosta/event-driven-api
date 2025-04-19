@@ -1,4 +1,6 @@
+using EBANX.Domain.Contracts;
 
+namespace EBANX.Domain;
 public class TransferEventResult : IEventResult
 {
 	public BalanceResult Origin { get; }

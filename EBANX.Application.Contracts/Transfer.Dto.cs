@@ -1,4 +1,6 @@
 using System.ComponentModel.DataAnnotations;
+using EBANX.Domain.Contracts;
+namespace EBANX.Application.Contracts;
 public sealed class TransferDto : EventDto
 {
 	[Required] public string? Origin { get; set; }

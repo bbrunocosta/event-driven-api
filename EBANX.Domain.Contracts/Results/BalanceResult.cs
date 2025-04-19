@@ -1,3 +1,4 @@
+namespace EBANX.Domain.Contracts;
 public class BalanceResult
 {
 	public string Id { get; private set; }

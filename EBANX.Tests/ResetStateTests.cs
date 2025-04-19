@@ -1,4 +1,7 @@
 using System.Collections.Concurrent;
+using EBANX.Application.Enpoints;
+using EBANX.Data;
+using EBANX.Domain.Contracts;
 using Microsoft.AspNetCore.Http.HttpResults;
 public class ResetStateTests
 {

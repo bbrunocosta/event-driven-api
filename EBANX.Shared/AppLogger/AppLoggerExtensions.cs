@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Text.Json;
 
+namespace EBANX.Shared.Logging;
 public static class AppLogger
 {
 	private static ILogger<LoggingScope>? _logger = null;

@@ -1,3 +1,4 @@
+namespace EBANX.Domain.Contracts;
 public interface IAppDbcontext
 {
 	Task<bool> ContainsKey(string key);

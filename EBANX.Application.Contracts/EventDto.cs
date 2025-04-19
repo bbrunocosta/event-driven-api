@@ -1,12 +1,15 @@
 using System.ComponentModel.DataAnnotations;
-
-[JsonDerivedTypeAttribute(typeof(DepositDto), EventNames.Deposit)]
-[JsonDerivedTypeAttribute(typeof(TransferDto), EventNames.Transfer)]
-[JsonDerivedTypeAttribute(typeof(WithdrawDto), EventNames.Withdraw)]
+using EBANX.Application.Validation;
+using EBANX.Domain.Contracts;
+using EBANX.Shared.JsonPolymorphism;
+namespace EBANX.Application.Contracts;
+[JsonDerivedTypeAttribute(typeof(DepositDto), EBANXEventNames.Deposit)]
+[JsonDerivedTypeAttribute(typeof(TransferDto), EBANXEventNames.Transfer)]
+[JsonDerivedTypeAttribute(typeof(WithdrawDto), EBANXEventNames.Withdraw)]
 public class EventDto
 {
 	[Required]
-	[OneOf(EventNames.Deposit, EventNames.Transfer, EventNames.Withdraw)]
+	[OneOf(EBANXEventNames.Deposit, EBANXEventNames.Transfer, EBANXEventNames.Withdraw)]
 	public string? Type { get; set; }
 	public virtual IEvent ToEvent()
 	{

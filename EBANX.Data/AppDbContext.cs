@@ -1,6 +1,7 @@
-
 using System.Collections.Concurrent;
+using EBANX.Domain.Contracts;
 
+namespace EBANX.Data;
 public class AppDBContext : IAppDbcontext
 {
 	private readonly ReaderWriterLockSlim _rwLock = new();

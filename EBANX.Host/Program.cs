@@ -1,3 +1,14 @@
+
+
+using EBANX.Application.Contracts;
+using EBANX.Application.Enpoints;
+using EBANX.Application.Validation;
+using EBANX.Data;
+using EBANX.Domain;
+using EBANX.Domain.Contracts;
+using EBANX.Shared.JsonPolymorphism;
+using EBANX.Shared.Logging;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddSingleton<IAppDbcontext, AppDBContext>();

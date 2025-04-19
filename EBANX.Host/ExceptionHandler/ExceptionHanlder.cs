@@ -1,4 +1,5 @@
 using System.Text.Json;
+using EBANX.Shared.Logging;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 public static class ExceptionHandlerExtensions
