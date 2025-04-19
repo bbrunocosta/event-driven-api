@@ -8,6 +8,6 @@ public sealed class DepositEventResult : IEventResult
 	}
 	public IResult ToHttpResult()
 	{
-		return Results.Ok(this);
+		return Results.Created($"/balance?account_id={Destination.Id}", this);
 	}
 }

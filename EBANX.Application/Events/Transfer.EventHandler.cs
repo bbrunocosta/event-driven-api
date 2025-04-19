@@ -26,15 +26,9 @@ public class TransferEventHandler : IEventHandler
 		if (e.Amount <= 0)
 			throw new ArgumentException("Amount should be greater than 0");
 
-		if (!await Dbcontext.ContainsKey(e.Destination))
+		if (!await Dbcontext.ContainsKey(e.Origin))
 		{
 			AppLogger.LogAccountNotFound(e.Origin);
-			return new NotFoundEventResult();
-		}
-
-		if (!await Dbcontext.ContainsKey(e.Destination))
-		{
-			AppLogger.LogAccountNotFound(e.Destination);
 			return new NotFoundEventResult();
 		}
 

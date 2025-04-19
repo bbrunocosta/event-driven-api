@@ -8,6 +8,6 @@ public class WithdrawEventResult : IEventResult
 	}
 	public IResult ToHttpResult()
 	{
-		return Results.Ok(this);
+		return Results.Created($"/balance?account_id={Origin.Id}", this);
 	}
 }

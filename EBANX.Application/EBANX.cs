@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using Microsoft.AspNetCore.Http.HttpResults;
 
 
 public interface IEvent
@@ -110,7 +111,7 @@ public static class AppEndPoints
 	{
 		await dbcontext.Clear();
 		AppLogger.LogResetState();
-		return Results.Ok("OK");
+		return Results.Text("OK", "text/plain", statusCode: 200);
 	}
 
 	public static async Task<IResult> GetBalance(IAppDbcontext dbcontext, string account_id)
