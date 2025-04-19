@@ -1,3 +1,5 @@
+using Microsoft.VisualBasic;
+
 public class WithdrawEventHandler : IEventHandler
 {
 	public string Name { get; } = EventNames.Withdraw;
@@ -21,10 +23,17 @@ public class WithdrawEventHandler : IEventHandler
 			throw new ArgumentException("Amount should be greater than 0");
 
 		if (!await Dbcontext.ContainsKey(e.Origin))
+		{
+			AppLogger.LogAccountNotFound(e.Origin);
 			return new NotFoundEventResult();
+		}
 
-		if (await Dbcontext.GetBalance(e.Origin) < e.Amount)
+		var currentBalance = await Dbcontext.GetBalance(e.Origin);
+		if (currentBalance < e.Amount)
+		{
+			AppLogger.LogInsufficientBalance(e.Origin, e.Amount, currentBalance.GetValueOrDefault());
 			return new InsufficientBalanceResult();
+		}
 
 		var newBalance = await Dbcontext.PostEvent(e.Origin, e);
 		return new WithdrawEventResult(e.Origin, newBalance);

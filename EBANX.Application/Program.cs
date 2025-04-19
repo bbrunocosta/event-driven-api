@@ -9,6 +9,7 @@ builder.Services.AddInputValidator();
 builder.Services.AddJsonPolymorphism<EventDto>();
 
 var app = builder.Build();
+app.UseAppLogger();
 app.AddExceptionHandler();
 
 app.MapPost("/event", AppEndPoints.PostEvent);

@@ -12,6 +12,7 @@ public static class ExceptionHandlerExtensions
 			{
 				var exceptionHandler = context.Features.Get<IExceptionHandlerPathFeature>();
 				var exception = exceptionHandler?.Error;
+				AppLogger.LogUnhandledException(exception!);
 
 				if (exception is BadHttpRequestException badHttpRequestException
 					&& badHttpRequestException.InnerException is JsonException jsonException)
