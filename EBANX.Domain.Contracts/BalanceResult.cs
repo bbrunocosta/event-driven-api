@@ -1,9 +1,9 @@
-public class BalanceDto
+public class BalanceResult
 {
 	public string Id { get; private set; }
 	public decimal Balance { get; private set; }
 
-	public BalanceDto(string id, decimal balance)
+	public BalanceResult(string id, decimal balance)
 	{
 		Id = id;
 		Balance = balance;

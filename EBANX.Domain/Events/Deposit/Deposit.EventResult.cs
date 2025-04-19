@@ -1,10 +1,10 @@
 
 public sealed class DepositEventResult : IEventResult
 {
-	public BalanceDto Destination { get; private set; }
+	public BalanceResult Destination { get; private set; }
 	public DepositEventResult(string id, decimal balance)
 	{
-		Destination = new BalanceDto(id, balance);
+		Destination = new BalanceResult(id, balance);
 	}
 	public IResult ToHttpResult()
 	{

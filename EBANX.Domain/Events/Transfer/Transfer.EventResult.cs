@@ -1,12 +1,12 @@
 
 public class TransferEventResult : IEventResult
 {
-	public BalanceDto Origin { get; }
-	public BalanceDto Destination { get; }
+	public BalanceResult Origin { get; }
+	public BalanceResult Destination { get; }
 	public TransferEventResult(string origin, decimal originBalance, string destination, decimal destinationBalance)
 	{
-		Origin = new BalanceDto(origin, originBalance);
-		Destination = new BalanceDto(destination, destinationBalance);
+		Origin = new BalanceResult(origin, originBalance);
+		Destination = new BalanceResult(destination, destinationBalance);
 	}
 	public IResult ToHttpResult()
 	{
