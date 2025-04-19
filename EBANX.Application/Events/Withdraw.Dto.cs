@@ -1,19 +1,15 @@
 using System.ComponentModel.DataAnnotations;
-
-[EventType("withdraw")]
-public class WithdrawDto: IEventDto
+public sealed class WithdrawDto: EventDto
 {
-  [Required] [OneOf("withdraw")]
-  public string Type { get; set;} = string.Empty;
-  [Required] public string Origin { get; set; } = string.Empty;
-  [Required] public decimal Amount { get; set; }
+  [Required] public string? Origin { get; set; }
+  [Required] public decimal? Amount { get; set; }
 
-  public IEvent ToEvent()
+  public override IEvent ToEvent()
   {
     return new WithdrawEvent()
     {
-      Origin = Origin,
-      Amount = Amount
+      Origin = Origin!,
+      Amount = Amount.GetValueOrDefault()
     };
   }
 }

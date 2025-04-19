@@ -1,16 +1,16 @@
 using System.Collections.Concurrent;
-using Microsoft.AspNetCore.Mvc;
+
 
 public interface IEvent
 { 
   string Type { get; } 
 }
 
-public interface IEventDto
-{
-  string Type { get; }
-  IEvent ToEvent();
-}
+
+
+
+
+
 
 public interface IEventResult 
 {
@@ -116,15 +116,14 @@ public static class AppEndPoints
     if(balance == null) return Results.NotFound<decimal>(0);
     return Results.Ok(balance.GetValueOrDefault());
   }
-  public static async Task<IResult> PostEvent(HttpContext context, IEnumerable<IEventHandler> eventHandlers, IEventDtoTypeMappingProvider eventDtoProvider)
+  public static async Task<IResult> PostEvent(IInputValidator inputValidator, IEnumerable<IEventHandler> eventHandlers, EventDto httpRequestBody)
   {
-    var (isValid, eventDto, errorResult) = await context.ReadEventDtoAsync(eventDtoProvider);
-    if (!isValid || eventDto == null) return errorResult!;
-
-    var eventData = eventDto.ToEvent();
-    var eventHandler = eventHandlers.FirstOrDefault(x => x.Name == eventData.Type) 
-    ?? throw new InvalidOperationException("Missing handler for event of type: " + eventData.Type);
-    var result =  await eventHandler.ProcessEventAsync(eventData);
+    var errors = inputValidator.Validate(httpRequestBody);
+    if(errors != null) return Results.ValidationProblem(errors);  
+    var eventDto = httpRequestBody.ToEvent();
+    var eventHandler = eventHandlers.FirstOrDefault(x => x.Name == eventDto.Type) 
+    ?? throw new InvalidOperationException("Missing handler for event of type: " + eventDto.Type);
+    var result =  await eventHandler.ProcessEventAsync(eventDto);
     return result.ToHttpResult();
   }
 }

@@ -1,8 +1,17 @@
 var builder = WebApplication.CreateBuilder(args);
+
 builder.Services.AddSingleton<IAppDbcontext, AppDBContext>();
+builder.Services.AddSingleton<IEventHandler, DepositEventHandler>();
+builder.Services.AddSingleton<IEventHandler, WithdrawEventHandler>();
+builder.Services.AddSingleton<IEventHandler, TransferEventHandler>();
+
+builder.Services.AddInputValidator();
+builder.Services.AddJsonPolymorphism<EventDto>();
 
 var app = builder.Build();
 
-app.MapGet("/", () => "Hello World!");
+app.MapPost("/event", AppEndPoints.PostEvent);
+app.MapPost("/reset", AppEndPoints.ResetState);
+app.MapGet("/balance", AppEndPoints.GetBalance);
 
 app.Run();

@@ -1,19 +1,15 @@
 using System.ComponentModel.DataAnnotations;
-
-[EventType("deposit")]
-public class DepositDto: IEventDto
+public sealed class DepositDto: EventDto
 {
-  [Required] [OneOf("deposit")]
-  public string Type { get; set;} = string.Empty;
-  [Required] public string Destination { get; set; } = string.Empty;
-  [Required] public decimal Amount { get; set; }
+	[Required] public string? Destination { get; set; }
+	[Required] public decimal? Amount { get; set; }
 
-  public IEvent ToEvent()
-  {
-    return new DepositEvent
-    {
-      Destination = Destination,
-      Amount = Amount
-    };
-  }
+	public override IEvent ToEvent()
+	{
+		return new DepositEvent
+		{
+			Destination = Destination!,
+			Amount = Amount.GetValueOrDefault()
+		};
+	}
 }
