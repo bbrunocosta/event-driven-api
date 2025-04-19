@@ -21,7 +21,6 @@ public class OneOfAttribute : ValidationAttribute
 
 		var camelCaseFieldName = namingPolicy?.ConvertName(validationContext.MemberName ?? validationContext.DisplayName);
 
-		Console.WriteLine(camelCaseFieldName);
 		if (value is string strValue)
 		{
 			if (_allowedValues.Contains(strValue))
